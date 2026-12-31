@@ -80,7 +80,7 @@
         "c": "Incorrect. The desired upper-bound element may occur at any position, so the array may need to be examined at multiple positions.",
         "d": "Correct. Since the array is not specified as sorted, the elements may need to be examined one by one to determine the smallest value satisfying the upper-bound condition. Thus, the time complexity is $O(N)$."
       },
-      "difficulty": "intermediate"
+      "difficulty": "advanced"
     },
     {
       "question": "6. Why can Binary Search not be directly applied to an unsorted array?",
@@ -102,17 +102,17 @@
     {
       "question": "7. An unsorted array contains $N$ elements. You first sort it and then perform one Binary Search operation. Ignoring the cost of the final search, what is the main additional cost introduced by this approach?",
       "answers": {
-        "a": "The cost of sorting the array",
+        "a": "No additional cost is introduced",
         "b": "The cost of accessing the first element",
         "c": "The cost of comparing the target with one element",
-        "d": "No additional cost is introduced"
+        "d": "The cost of sorting the array"
       },
-      "correctAnswer": "a",
+      "correctAnswer": "d",
       "explanations": {
-        "a": "Correct. An unsorted array must first be arranged into the required order before Binary Search can be used. The sorting operation introduces an additional preprocessing cost, commonly $O(N \\log N)$ for comparison-based sorting algorithms.",
+        "a": "Incorrect. Rearranging the elements into the required order requires computational work before Binary Search can be performed.",
         "b": "Incorrect. Accessing an individual array element does not represent the main additional cost introduced by preparing an unsorted array for Binary Search.",
         "c": "Incorrect. Comparing the target with an element is part of the search itself and is not the main preprocessing cost in this situation.",
-        "d": "Incorrect. Rearranging the elements into the required order requires computational work before Binary Search can be performed."
+        "d": "Correct. An unsorted array must first be arranged into the required order before Binary Search can be used. The sorting operation introduces an additional preprocessing cost, commonly $O(N \\log N)$ for comparison-based sorting algorithms."
       },
       "difficulty": "advanced"
     },

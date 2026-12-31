@@ -64,6 +64,7 @@ function changeInterval() {
     if (document.getElementById("interval").value != MIN_ANIMATION_SPEED) {
         searchArt.interval = setInterval(nextStep, MAX_ANIMATION_SPEED - document.getElementById("interval").value);
         document.getElementById("pause").style.backgroundColor = "#288ec8";
+        document.getElementById("pause").style.visibility = "visible";
     } else {
         document.getElementById("pause").style.backgroundColor = "grey";
     }
@@ -102,11 +103,8 @@ function binarySearch() {
                 searchArt.end = searchArt.mid - 1;
             }
         } else {
-            for (var i = 0; i < searchArt.arrayLength; ++i) {
-                searchArt.arrayElements[i].style.backgroundColor = "crimson";
-                searchArt.finished = true;
-            }
-            writeInstructionMessage(`<h4> The Element ${searchArt.queryElement} was not found in the array</h4>`);
+            finishNotFound();
+            return;
         }
         searchArt.action = 1;
     }
@@ -133,10 +131,26 @@ function linearSearch() {
         ++searchArt.currentIndex;
     }
 }
+// Ends the search when the query is not in the array: marks every
+// element as not found, disables Next and stops the timer.
+function finishNotFound() {
+    searchArt.finished = true;
+    writeInstructionMessage(`<h4>The Element ${searchArt.queryElement} was not found in the array.</h4>`);
+    document.getElementById("next").style.backgroundColor = "grey";
+    document.getElementById("next").disabled = true;
+    for (var i = 0; i < searchArt.arrayElements.length; ++i) {
+        searchArt.arrayElements[i].style.backgroundColor = "crimson";
+    }
+    pause();
+}
 function nextStep() {
+    if (searchArt.finished && !searchArt.elementFound) {
+        return;
+    }
     if (searchArt.elementFound) {
+        searchArt.finished = true;
         searchArt.arrayElements[searchArt.indexElementFound].style.backgroundColor = "black";
-        writeInstructionMessage(`<h4> The Element ${searchArt.queryElement} was found in the ${searchArt.indexElementFound} position of the array.</h4>`);
+        writeInstructionMessage(`<h4> The Element ${searchArt.queryElement} was found at index ${searchArt.indexElementFound} (position ${searchArt.indexElementFound + 1}) of the array.</h4>`);
         document.getElementById("next").style.backgroundColor = "grey";
         document.getElementById("next").disabled = true;
         pause();
@@ -144,13 +158,7 @@ function nextStep() {
     }
 
     if (!searchArt.elementFound && searchArt.currentIndex == (searchArt.arrayElements.length)) {
-        writeInstructionMessage(`<h4>The Element ${searchArt.queryElement} was not found in the array.</h4>`);
-        document.getElementById("next").style.backgroundColor = "grey";
-        document.getElementById("next").disabled = true;
-        for (var i = 0; i < searchArt.arrayElements.length; ++i) {
-            searchArt.arrayElements[i].style.backgroundColor = "crimson";
-        }
-        pause();
+        finishNotFound();
         return;
     }
 
@@ -158,6 +166,11 @@ function nextStep() {
         writeInstructionMessage(`Current Index being searched = ${searchArt.currentIndex}.`);
         linearSearch();
     } else if (searchArt.searchType == 1) {
+        // The search window is empty: the query is not in the array.
+        if (searchArt.start > searchArt.end) {
+            finishNotFound();
+            return;
+        }
         writeInstructionMessage(`Current Start Index = ${searchArt.start} and Current End Index = ${searchArt.end}. The index of middle element to be compared = ${Math.floor(searchArt.start + (searchArt.end - searchArt.start) / 2)}`);
         binarySearch();
     }
@@ -174,6 +187,7 @@ function startSearch() {
     resetInterval();
 
     searchArt.arrayElements = document.querySelectorAll('.card');
+    searchArt.started = true;
     searchArt.action = 1;
     searchArt.finished = false;
     searchArt.elementFound = false;
@@ -221,6 +235,12 @@ function init(searchType) {
     document.getElementById("next").disabled = true;
     document.getElementById("query").onkeyup = function () {
         manage(this);
+    }
+    // Apply a new speed straight away while a search is running.
+    document.getElementById("interval").oninput = function () {
+        if (searchArt.started && !searchArt.finished) {
+            changeInterval();
+        }
     }
     if (searchArt.searchType == 0) {
         writeInstructionMessage(`Enter the element to be searched in the Array and click on start to begin Linear Search for the element`);

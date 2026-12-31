@@ -49,7 +49,7 @@
             not found and the search ends.
           </li>
           <li>
-            Click <b>Start</b> again after completion to load a new random array
+            Click <b>Reset</b> after completion to load a new random array
             and search for another query.
           </li>
         </ul>
@@ -99,21 +99,6 @@
           <p id="ins"></p>
         </div>
       </div>
-      <div class="slidecontainer">
-        <p>
-          Min. Speed
-          <input
-            class="slider"
-            type="range"
-            min="100"
-            max="2500"
-            id="interval"
-            value="1500"
-          />
-          Max. Speed
-        </p>
-      </div>
-
       <div class="buttons-wrapper">
         <input
           class="text-box"
@@ -122,7 +107,7 @@
           placeholder="Query element"
           required
         />
-        <button type="button-input" value="Reset" id="reset">Start</button>
+        <button type="button" class="button-input" id="reset">Start</button>
       </div>
     </div>
     <script src="js/search_exercise.js"></script>

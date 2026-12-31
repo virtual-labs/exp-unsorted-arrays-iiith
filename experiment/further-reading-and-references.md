@@ -1,6 +1,6 @@
-### Explore More About Binary Search
+### Explore More About Searching
 
-You can explore more about Binary Search Experiment through following resources:
+You can explore more about Linear Search and Binary Search through the following resources:
 
 **Useful Links :**
 

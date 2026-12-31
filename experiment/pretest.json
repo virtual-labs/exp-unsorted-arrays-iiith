@@ -67,7 +67,7 @@
         "c": "Correct. B is sorted in ascending order and C is sorted in descending order, allowing equal adjacent values in the non-increasing sequence.",
         "d": "Incorrect. Neither A nor D maintains a consistent ascending or descending order."
       },
-      "difficulty": "beginner"
+      "difficulty": "intermediate"
     },
     {
       "question": "5. If, for large inputs, algorithm X is a better choice than algorithm Y, then which statement best describes their asymptotic efficiency?",
@@ -84,7 +84,7 @@
         "c": "Incorrect. Two algorithms with the same asymptotic complexity can still differ in constants, but having the same complexity is not required for X to be the better choice.",
         "d": "Incorrect. The statement about large inputs can be used to compare the asymptotic growth of the algorithms."
       },
-      "difficulty": "intermediate"
+      "difficulty": "advanced"
     },
     {
       "question": "6. In an unsorted array, which search technique can be used without first rearranging the elements?",
@@ -123,15 +123,15 @@
     {
       "question": "8. Which property of an array allows direct access to an element using its index?",
       "answers": {
-        "a": "The elements are necessarily sorted",
-        "b": "The elements are stored in contiguous memory locations",
+        "a": "The elements are stored in contiguous memory locations",
+        "b": "The elements are necessarily sorted",
         "c": "The elements are unique",
         "d": "The array is always dynamically resized"
       },
-      "correctAnswer": "b",
+      "correctAnswer": "a",
       "explanations": {
-        "a": "Incorrect. An array can provide direct indexed access even when its elements are completely unsorted.",
-        "b": "Correct. Contiguous storage allows the address of an element to be calculated directly from its index and the element size.",
+        "a": "Correct. Contiguous storage allows the address of an element to be calculated directly from its index and the element size.",
+        "b": "Incorrect. An array can provide direct indexed access even when its elements are completely unsorted.",
         "c": "Incorrect. Duplicate values do not prevent indexed access.",
         "d": "Incorrect. Dynamic resizing is not the reason array indexing provides direct access."
       },
@@ -142,15 +142,15 @@
       "answers": {
         "a": "The value can always be found in $O(1)$ time",
         "b": "The value can always be found in $O(\\log N)$ time",
-        "c": "A search may need to inspect all $N$ elements",
-        "d": "The array must be sorted before any search can be performed"
+        "c": "The array must be sorted before any search can be performed",
+        "d": "A search may need to inspect all $N$ elements"
       },
-      "correctAnswer": "c",
+      "correctAnswer": "d",
       "explanations": {
         "a": "Incorrect. Without an additional indexing structure or other information, the position of the value cannot generally be determined immediately.",
         "b": "Incorrect. Logarithmic search requires useful ordering or another structure that reduces the search space.",
-        "c": "Correct. In an unsorted array, the desired value may be the last element or may be absent, so all $N$ elements may need to be inspected.",
-        "d": "Incorrect. Searching is possible without sorting, although the search may require linear time."
+        "c": "Incorrect. Searching is possible without sorting, although the search may require linear time.",
+        "d": "Correct. In an unsorted array, the desired value may be the last element or may be absent, so all $N$ elements may need to be inspected."
       },
       "difficulty": "advanced"
     }
