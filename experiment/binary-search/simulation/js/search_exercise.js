@@ -64,6 +64,7 @@ function init() {
       return;
     }
     this.innerHTML = "Reset";
+    searchArt.started = true;
     searchArt.queryElement = Number(queryField.value);
     document.getElementById("reset").disabled = true;
     getBinarySearchOrder(searchArt.randomNumberArray, searchArt.queryElement);
@@ -106,6 +107,18 @@ function getBinarySearchOrder() {
   return false;
 }
 function checkAnswer(val) {
+  if (!searchArt.started) {
+    writeInstructionMessage(
+      "Enter a query element and click Start before picking elements.",
+    );
+    return;
+  }
+  if (searchArt.midElementIndexOrder.length === 0) {
+    writeInstructionMessage(
+      "The binary search is complete. Click Reset to try another query.",
+    );
+    return;
+  }
   if (val == searchArt.midElementIndexOrder[0]) {
     searchArt.mid = searchArt.midElementIndexOrder[0];
     if (searchArt.midElementIndexOrder.length > 1) {
@@ -139,7 +152,7 @@ function checkAnswer(val) {
       ) {
         // Element found in the array
         writeInstructionMessage(
-          `${searchArt.queryElement} was found in the array at position ${searchArt.mid}. Binary Search Complete. Great Work!`,
+          `${searchArt.queryElement} was found in the array at index ${searchArt.mid} (position ${searchArt.mid + 1}). Binary Search Complete. Great Work!`,
         );
         searchArt.arrayElements[searchArt.mid].style.backgroundColor = "black";
       } else {

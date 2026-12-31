@@ -5,15 +5,15 @@
       "question": "1. What is the prerequisite for performing Binary Search on an array?",
       "answers": {
         "a": "The values in the array must have a fixed maximum bound",
-        "b": "The array must be sorted in ascending or descending order",
-        "c": "The array must first be divided into manually created subarrays",
+        "b": "The array must first be divided into manually created subarrays",
+        "c": "The array must be sorted in ascending or descending order",
         "d": "The array must contain only unique values"
       },
-      "correctAnswer": "b",
+      "correctAnswer": "c",
       "explanations": {
         "a": "Incorrect. Binary search does not require the values to have a particular maximum bound.",
-        "b": "Correct. Binary search uses the ordering of the elements to determine which half of the remaining array can be discarded.",
-        "c": "Incorrect. Binary search performs the division of the search range conceptually during the algorithm; manually creating subarrays is not required.",
+        "b": "Incorrect. Binary search performs the division of the search range conceptually during the algorithm; manually creating subarrays is not required.",
+        "c": "Correct. Binary search uses the ordering of the elements to determine which half of the remaining array can be discarded.",
         "d": "Incorrect. Duplicate values do not prevent binary search from being performed, although they can affect which occurrence is returned."
       },
       "difficulty": "beginner"
@@ -21,17 +21,17 @@
     {
       "question": "2. Binary Search is an example of which type of algorithm?",
       "answers": {
-        "a": "Greedy",
+        "a": "Divide and Conquer",
         "b": "Dynamic Programming",
         "c": "Backtracking",
-        "d": "Divide and Conquer"
+        "d": "Greedy"
       },
-      "correctAnswer": "d",
+      "correctAnswer": "a",
       "explanations": {
-        "a": "Incorrect. Binary search does not construct a solution by repeatedly making locally optimal choices.",
+        "a": "Correct. Binary search follows the divide-and-conquer principle by repeatedly reducing the search range to one half.",
         "b": "Incorrect. Binary search does not solve overlapping subproblems using stored solutions.",
         "c": "Incorrect. Binary search does not explore alternatives by backtracking from unsuccessful choices.",
-        "d": "Correct. Binary search follows the divide-and-conquer principle by repeatedly reducing the search range to one half."
+        "d": "Incorrect. Binary search does not construct a solution by repeatedly making locally optimal choices."
       },
       "difficulty": "beginner"
     },
@@ -84,7 +84,7 @@
         "c": "Incorrect. Binary search does not create $O(N \\log N)$ recursive stack space.",
         "d": "Correct. Each recursive call roughly halves the search range, resulting in a recursion depth of $O(\\log N)$."
       },
-      "difficulty": "intermediate"
+      "difficulty": "advanced"
     },
     {
       "question": "6. In binary search, what happens to the search range after comparing the target with the middle element when the target is smaller than the middle element?",
@@ -135,22 +135,22 @@
         "c": "Correct. With seven elements, the middle position is the fourth position, which contains 12.",
         "d": "Incorrect. The value 20 is after the middle position."
       },
-      "difficulty": "beginner"
+      "difficulty": "intermediate"
     },
     {
       "question": "9. If a binary search is applied to a sorted array and the target is equal to the middle element, what should the algorithm do?",
       "answers": {
         "a": "Continue searching the left half",
         "b": "Continue searching the right half",
-        "c": "Restart the search from the first element",
-        "d": "Report that the target has been found"
+        "c": "Report that the target has been found",
+        "d": "Restart the search from the first element"
       },
-      "correctAnswer": "d",
+      "correctAnswer": "c",
       "explanations": {
         "a": "Incorrect. There is no need to search the left portion when the target already matches the middle element.",
         "b": "Incorrect. There is no need to search the right portion when the target already matches the middle element.",
-        "c": "Incorrect. Restarting would perform unnecessary comparisons.",
-        "d": "Correct. Equality with the middle element means the target has been found."
+        "c": "Correct. Equality with the middle element means the target has been found.",
+        "d": "Incorrect. Restarting would perform unnecessary comparisons."
       },
       "difficulty": "intermediate"
     }

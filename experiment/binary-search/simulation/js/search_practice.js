@@ -53,7 +53,7 @@ function init() {
   document.getElementById("submit").disabled = false;
   document.getElementById("submit").onclick = function () {
     if (checkAnswer()) {
-      this.innerHTML = "Try Another!";
+      this.value = "Try Another!";
       this.onclick = function () {
         reload();
       };
@@ -141,10 +141,14 @@ function checkAnswer() {
   return true;
 }
 function chooseQueryElement() {
-  if (getRandomInt(5)) {
-    searchArt.queryElement = getRandomInt(500);
-  } else {
+  // Half of the queries are in the array; the others are absent values in
+  // the same range (10-99), so both outcomes need a real binary search.
+  if (getRandomInt(2)) {
     searchArt.queryElement = searchArt.randomNumberArray[getRandomInt(10)];
+  } else {
+    do {
+      searchArt.queryElement = 10 + getRandomInt(90);
+    } while (searchArt.randomNumberArray.includes(searchArt.queryElement));
   }
 }
 function getRandomInt(max) {

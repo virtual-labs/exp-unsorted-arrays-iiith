@@ -1,3 +1,13 @@
+/* One sans-serif font for the whole page; buttons and inputs use it too. */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+button,
+input,
+select {
+  font-family: inherit;
+}
+
 #wrapper {
   padding-top: 2%;
 }
@@ -123,6 +133,7 @@ span {
     display: flex !important;
     flex-direction: column !important;
     padding: 10px;
+    box-sizing: border-box; /* keep the padding inside the screen width */
     position: static !important; /* Reset any absolute positioning */
   }
 
@@ -146,6 +157,7 @@ span {
     float: none !important; /* This was causing the overlap */
     margin: 0 !important;
     width: 100% !important;
+    box-sizing: border-box; /* include the list padding in the width */
   }
 
   .comment-box {
@@ -153,17 +165,19 @@ span {
     width: 100% !important;
   }
 
-  /* Make cards stack horizontally and scrollable if needed */
+  /* Wrap the cards onto more rows so all ten stay visible */
   #cards {
     display: flex !important;
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 5px;
   }
 
   .card {
-    min-width: 60px;
+    min-width: 48px;
     flex-shrink: 0;
+    padding: 10px 0;
+    text-align: center;
   }
   .input-box-container span {
     display: block !important;
@@ -176,5 +190,13 @@ span {
     margin: 0 auto !important;
     padding: 8px !important;
     font-size: 16px !important; /* Prevents zoom on iOS */
+  }
+
+  /* Exercise page: the query box sits in the button row */
+  .buttons-wrapper .text-box {
+    display: block;
+    width: 80% !important;
+    margin: 0 auto 10px !important;
+    box-sizing: border-box;
   }
 }
