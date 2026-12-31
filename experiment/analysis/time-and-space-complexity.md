@@ -8,13 +8,13 @@ For an array containing $N$ elements:
 
 - In the **best case**, the target is the first element examined. Only a constant number of operations is required, so the time complexity is:
 
-$(O(1))$
+$O(1)$
 
 - In the **worst case**, the target is at the last position or is not present in the array. In this situation, all $N$ elements may need to be examined.
 
 Therefore, the worst-case time complexity is:
 
-$(O(N))$
+$O(N)$
 
 As $N$ increases, the maximum number of elements that Linear Search may need to examine increases proportionally.
 
@@ -26,25 +26,25 @@ Instead of examining every element, Binary Search examines the middle element of
 
 The search interval therefore changes approximately as:
 
-$(N \rightarrow \frac{N}{2} \rightarrow \frac{N}{4} \rightarrow \frac{N}{8} \rightarrow \cdots)$
+$N \rightarrow \frac{N}{2} \rightarrow \frac{N}{4} \rightarrow \frac{N}{8} \rightarrow \cdots$
 
 After $k$ iterations, approximately:
 
-$(\frac{N}{2^k})$
+$\frac{N}{2^k}$
 
 elements remain.
 
 This gives:
 
-$(k \approx \log_2 N)$
+$k \approx \log_2 N$
 
 Therefore, the worst-case time complexity of Binary Search is:
 
-$(O(\log N))$
+$O(\log N)$
 
 In the best case, the target is equal to the first middle element examined, giving a time complexity of:
 
-$(O(1))$
+$O(1)$
 
 ### Sorting as a Preprocessing Step
 
@@ -52,15 +52,15 @@ Binary Search requires a sorted array. If the input array is initially unsorted,
 
 For a typical comparison-based sorting algorithm, the sorting cost is commonly:
 
-$(O(N\log N))$
+$O(N\log N)$
 
 Therefore, when starting with an unsorted array, the overall process is:
 
-$(\text{Sort} + \text{Binary Search})$
+$\text{Sort} + \text{Binary Search}$
 
 with an approximate cost of:
 
-$(O(N\log N) + O(\log N))$
+$O(N\log N) + O(\log N)$
 
 for a single search.
 
@@ -74,11 +74,11 @@ Suppose an unsorted array contains $N$ elements and we need to perform $Q$ searc
 
 Using Linear Search for each query gives an overall worst-case cost of approximately:
 
-$(O(QN))$
+$O(QN)$
 
 If we sort the array once and then perform Binary Search for each query, the total cost is approximately:
 
-$(O(N\log N + Q\log N))$
+$O(N\log N + Q\log N)$
 
 Therefore:
 
@@ -95,7 +95,7 @@ Only a constant number of variables are required to keep track of the current po
 
 Therefore, the auxiliary space complexity is:
 
-$(O(1))$
+$O(1)$
 
 The input array itself is not counted as auxiliary space.
 
@@ -107,7 +107,7 @@ Only a constant number of variables are required, regardless of the value of $N$
 
 Therefore, the auxiliary space complexity is:
 
-$(O(1))$
+$O(1)$
 
 ### Iterative Versus Recursive Binary Search
 

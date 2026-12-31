@@ -50,7 +50,7 @@
         "c": "Incorrect. This expression is not the standard floor-based bound used by the formulation in this experiment.",
         "d": "Correct. Under the stated standard counting convention, the worst-case number of iterations can be expressed as $\\lfloor\\log_2(N)\\rfloor + 1$."
       },
-      "difficulty": "intermediate"
+      "difficulty": "advanced"
     },
     {
       "question": "4. In the best case, if we perform an optimized linear search on a sorted array of length $N$, how many iterations are needed to determine that a searched value is not present when the value is smaller than the first element?",
@@ -118,7 +118,7 @@
         "c": "Correct. The value may occur at the last position, requiring inspection of all $N$ elements.",
         "d": "Incorrect. A single sequential search requires at most a linear number of comparisons."
       },
-      "difficulty": "beginner"
+      "difficulty": "intermediate"
     },
     {
       "question": "8. An unsorted array is searched for a value using linear search. If the value is found at the first position, what is the time complexity of the search in the best case?",
@@ -140,15 +140,15 @@
     {
       "question": "9. Why can binary search be faster than linear search on a sorted array?",
       "answers": {
-        "a": "Binary search always uses more memory",
-        "b": "Binary search removes approximately half of the remaining search space after each comparison",
+        "a": "Binary search removes approximately half of the remaining search space after each comparison",
+        "b": "Binary search always uses more memory",
         "c": "Binary search checks every element simultaneously",
         "d": "Binary search does not require the array to be ordered"
       },
-      "correctAnswer": "b",
+      "correctAnswer": "a",
       "explanations": {
-        "a": "Incorrect. Memory usage is not the reason binary search reduces the number of comparisons.",
-        "b": "Correct. Binary search uses the ordering of the array to discard roughly half of the remaining candidates after each comparison.",
+        "a": "Correct. Binary search uses the ordering of the array to discard roughly half of the remaining candidates after each comparison.",
+        "b": "Incorrect. Memory usage is not the reason binary search reduces the number of comparisons.",
         "c": "Incorrect. Binary search does not inspect all elements simultaneously.",
         "d": "Incorrect. Standard binary search depends on the array being sorted."
       },

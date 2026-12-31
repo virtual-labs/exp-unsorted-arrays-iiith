@@ -25,13 +25,13 @@ Binary Search depends on the ordering of the array.
 
 For example, if the array is sorted in ascending order and:
 
-$(A[mid] < x)$
+$A[mid] < x$
 
 then every element to the left of `mid` is also smaller than $x$. Therefore, the left half can be safely discarded.
 
 Similarly, if:
 
-$(A[mid] > x)$
+$A[mid] > x$
 
 then every element to the right of `mid` is greater than $x$, so the right half can be discarded.
 
@@ -45,7 +45,7 @@ Therefore:
 
 If the input array is initially unsorted, sorting can be performed as a preprocessing step:
 
-$(\text{Unsorted Array} \rightarrow \text{Sorting} \rightarrow \text{Sorted Array} \rightarrow \text{Binary Search})$
+$\text{Unsorted Array} \rightarrow \text{Sorting} \rightarrow \text{Sorted Array} \rightarrow \text{Binary Search}$
 
 It is important to distinguish the two operations:
 
@@ -58,25 +58,25 @@ Sorting is therefore not itself a step of the Binary Search algorithm.
 
 At each iteration, Binary Search reduces the search interval to approximately half its previous size:
 
-$(N \rightarrow \frac{N}{2} \rightarrow \frac{N}{4} \rightarrow \frac{N}{8} \rightarrow \cdots)$
+$N \rightarrow \frac{N}{2} \rightarrow \frac{N}{4} \rightarrow \frac{N}{8} \rightarrow \cdots$
 
 After $k$ iterations, approximately:
 
-$(\frac{N}{2^k})$
+$\frac{N}{2^k}$
 
 elements remain.
 
 When the search interval becomes sufficiently small:
 
-$(\frac{N}{2^k} \approx 1)$
+$\frac{N}{2^k} \approx 1$
 
 which gives:
 
-$(k \approx \log_2 N)$
+$k \approx \log_2 N$
 
 Hence, the worst-case time complexity of Binary Search is:
 
-$(O(\log N))$
+$O(\log N)$
 
 ### Important Observations
 

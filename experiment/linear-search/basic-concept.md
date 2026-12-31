@@ -22,11 +22,11 @@ Linear Search does not depend on the relative ordering of the elements.
 
 For example, consider:
 
-$(A = [18, 4, 27, 9, 13])$
+$A = [18, 4, 27, 9, 13]$
 
 To search for $13$, Linear Search can examine the elements one by one:
 
-$(18 \rightarrow 4 \rightarrow 27 \rightarrow 9 \rightarrow 13)$
+$18 \rightarrow 4 \rightarrow 27 \rightarrow 9 \rightarrow 13$
 
 The target can be found even though the array is not sorted.
 

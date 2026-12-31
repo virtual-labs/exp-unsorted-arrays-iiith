@@ -5,7 +5,7 @@
 
 This experiment requires you to have basic knowledge about:
 
-- [Arrays or Lists](https://en.wikipedia.org/wiki/Sorting_algorithm)
+- [Arrays or Lists](<https://en.wikipedia.org/wiki/Array_(data_structure)>)
 - [Sorting](https://en.wikipedia.org/wiki/Sorting_algorithm)
 - Basic algorithmic analysis
 - [Time and Space complexity](https://en.wikipedia.org/wiki/Time_complexity)

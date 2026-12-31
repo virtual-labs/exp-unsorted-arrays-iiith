@@ -24,14 +24,14 @@ Linear Search does **not** require the array to be sorted. Binary Search, on the
 
 For an array containing $N$ elements, if an algorithm examines every element once, its time complexity is:
 
-$(O(N))$
+$O(N)$
 
 If an algorithm uses two nested loops and each loop may iterate $N$ times, the number of operations can grow proportionally to:
 
-$(N \times N = N^2)$
+$N \times N = N^2$
 
 and its time complexity is:
 
-$(O(N^2))$
+$O(N^2)$
 
 In this experiment, we will use these ideas to understand why Linear Search has a worst-case time complexity of $O(N)$ and why Binary Search has a worst-case time complexity of $O(\log N)$ when applied to a sorted array.
